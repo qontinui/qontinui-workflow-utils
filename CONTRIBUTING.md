@@ -26,20 +26,20 @@ Trivial changes (typo fixes, single-line documentation tweaks) do not require a 
 
 ## Code style
 
-This repository follows the conventions documented in `CLAUDE.md` (project root). Highlights:
+This repository follows these conventions:
 
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- For Python: Black + ruff. For TypeScript/JavaScript: project's Prettier + ESLint config. For Rust: `cargo fmt` + `cargo clippy`.
-- Run the test suite before opening a PR. CI will reject unformatted or lint-failing code.
+- Install dependencies with `npm ci` (the lockfile is `package-lock.json`), then type-check with `npm run typecheck` (`tsc --noEmit` against the `strict` `tsconfig.json`), build with `npm run build` (tsup), and test with `npm test` (Vitest, which picks up `src/**/*.{test,spec}.{js,ts}` per `vitest.config.ts`). There is no formatter or linter: the repository has no Prettier or ESLint config and `package.json` has no `format` or `lint` script.
+- The `qontinui CI` workflow (`.github/workflows/qontinui-ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run build` and `npm test` on every pull request, so a lockfile out of sync with `package.json`, a type error, a build failure or a failing test fails it. No format or lint check runs on a pull request, because none is configured.
 
 ## Submitting a change
 
 1. Fork the repository and create a feature branch.
 2. Make your change. Add tests where appropriate.
-3. Run the local checks (lint, format, tests) — the per-repo `README` documents the exact commands.
-4. Open a pull request against `main`. Describe the *why* in the PR body, not the *what* — the diff already shows the *what*.
+3. Run the local checks (type-check, build, tests) — the Code style section above names the commands.
+4. Open a pull request against `master`. Describe the *why* in the PR body, not the *what* — the diff already shows the *what*.
 5. Sign the CLA if the bot prompts you.
 6. A maintainer will review. Expect feedback; we keep the bar high because every change becomes part of the shipped product.
 
