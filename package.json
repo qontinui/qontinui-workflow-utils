@@ -35,9 +35,6 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"
   },
-  "overrides": {
-    "picomatch": "^4.0.4"
-  },
   "author": "Joshua Spinak",
   "license": "AGPL-3.0-or-later",
   "repository": {
